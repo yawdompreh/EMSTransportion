@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact Form</title>
+</head>
+<body>
+    <form action="send-email.php" method="POST">
+        <h2>Contact Form</h2>
+        
+        <div>
+            <label>Name:</label><br>
+            <input type="text" name="name" required>
+        </div>
+        
+        <div>
+            <label>Email:</label><br>
+            <input type="email" name="email" required>
+        </div>
+        
+        <div>
+            <label>Message:</label><br>
+            <textarea name="message" rows="5" required></textarea>
+        </div>
+        
+        <input type="hidden" name="send_to" value="oman.omt@gmail.com">
+        
+        <div>
+            <button type="submit">Send Message</button>
+        </div>
+    </form>
+    
+    <p style="color: #666; font-size: 12px; margin-top: 20px;">
+        Note: This will send the form data to oman.omt@gmail.com
+    </p>
+</body>
+</html>

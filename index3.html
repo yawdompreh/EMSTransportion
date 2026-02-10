@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact Form</title>
+</head>
+<body>
+    <form action="mailto:oman.omt@gmail.com" method="POST" enctype="text/plain">
+        <h2>Contact Us</h2>
+        
+        <div>
+            <label for="name">Full Name:</label><br>
+            <input type="text" id="name" name="name" required>
+        </div>
+        
+        <div>
+            <label for="email">Your Email:</label><br>
+            <input type="email" id="email" name="email" required>
+        </div>
+        
+        <div>
+            <label for="subject">Subject:</label><br>
+            <input type="text" id="subject" name="subject" required>
+        </div>
+        
+        <div>
+            <label for="message">Message:</label><br>
+            <textarea id="message" name="message" rows="5" required></textarea>
+        </div>
+        
+        <input type="hidden" name="form_source" value="Website Contact Form">
+        
+        <div>
+            <button type="submit">Send Email</button>
+        </div>
+    </form>
+</body>
+</html>

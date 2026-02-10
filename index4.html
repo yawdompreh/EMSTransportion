@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact Form - Send to Email</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 500px; margin: 50px auto; }
+        input, textarea { width: 100%; padding: 8px; margin: 5px 0 15px 0; }
+        button { background: #007bff; color: white; padding: 10px 20px; border: none; cursor: pointer; }
+        button:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <form id="contactForm" onsubmit="return sendToEmail()">
+        <h2>Send Message to oman.omt@gmail.com</h2>
+        
+        <div>
+            <label>Your Name *</label>
+            <input type="text" name="name" id="name" required>
+        </div>
+        
+        <div>
+            <label>Your Email *</label>
+            <input type="email" name="email" id="email" required>
+        </div>
+        
+        <div>
+            <label>Phone Number</label>
+            <input type="tel" name="phone" id="phone">
+        </div>
+        
+        <div>
+            <label>Subject *</label>
+            <input type="text" name="subject" id="subject" required>
+        </div>
+        
+        <div>
+            <label>Message *</label>
+            <textarea name="message" id="message" rows="6" required></textarea>
+        </div>
+        
+        <button type="submit">Send to Email</button>
+    </form>
+
+    <script>
+        function sendToEmail() {
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            // Create email content
+            const body = `
+Name: ${name}
+Email: ${email}
+Phone: ${phone}
+Subject: ${subject}
+
+Message:
+${message}
+
+---
+Sent from website contact form
+            `;
+            
+            // Encode for mailto URL
+            const mailtoLink = `mailto:oman.omt@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            
+            // Open user's email client
+            window.location.href = mailtoLink;
+            
+            // Reset form after submission
+            setTimeout(() => {
+                document.getElementById('contactForm').reset();
+                alert('Your email client should open. If not, please send email manually to oman.omt@gmail.com');
+            }, 100);
+            
+            return false; // Prevent form from submitting normally
+        }
+    </script>
+</body>
+</html>
